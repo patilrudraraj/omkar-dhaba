@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ॐ Omkar Dhaba | Desi Swad • Tandoori • Nonveg Special</title>
+  <meta name="description" content="Omkar Dhaba - Taste The Real Dhaba. Desi Swad, Tandoori, Nonveg Special, Handi, Chinese, Rice & Noodles." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cinzel & Rozha One for authentic rustic display + Poppins & Noto Sans Devanagari for crisp bilingual legibility -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Rozha+One&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dhaba: {
+              dark: '#120f0d',
+              charcoal: '#1b1613',
+              wood: '#261e19',
+              gold: '#f5b82e',
+              amber: '#e09119',
+              ember: '#d94e28',
+              cream: '#f7efe2',
+              muted: '#b5a898'
+            }
+          },
+          fontFamily: {
+            display: ['Cinzel', 'Rozha One', 'serif'],
+            hindi: ['Noto Sans Devanagari', 'Poppins', 'sans-serif'],
+            sans: ['Poppins', 'Noto Sans Devanagari', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom rustic chalkboard & warm ember textures */
+    body {
+      background-color: #120f0d;
+      color: #f7efe2;
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(245, 184, 46, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 60%, rgba(217, 78, 40, 0.08) 0%, transparent 45%),
+        repeating-linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.012) 0px,
+          rgba(255, 255, 255, 0.012) 2px,
+          transparent 2px,
+          transparent 8px
+        );
+    }
+
+    .dhaba-card {
+      background: linear-gradient(145deg, rgba(38, 30, 25, 0.92), rgba(24, 19, 16, 0.96));
+      border: 1px solid rgba(245, 184, 46, 0.22);
+      box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.65);
+    }
+
+    .dhaba-card:hover {
+      border-color: rgba(245, 184, 46, 0.55);
+      transform: translateY(-2px);
+    }
+
+    .gold-brush-banner {
+      background: linear-gradient(90deg, #e09119 0%, #f5b82e 50%, #e09119 100%);
+      color: #120f0d;
+      box-shadow: 0 4px 18px rgba(245, 184, 46, 0.28);
+    }
+
+    .hero-glow {
+      text-shadow: 0 4px 24px rgba(245, 184, 46, 0.35), 0 2px 4px rgba(0, 0, 0, 0.9);
+    }
+
+    /* Hide scrollbar for horizontal category pills on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-dhaba-gold selection:text-dhaba-dark pb-24 md:pb-12">
+
+  <!-- Top Ambient Banner -->
+  <div class="bg-dhaba-wood/90 border-b border-dhaba-gold/20 text-center py-2 px-4 text-xs sm:text-sm tracking-wide text-dhaba-cream/90">
+    <span class="text-dhaba-gold font-semibold">ॐ</span>
+    <span class="mx-1.5">Desi Food • Desi Tadka</span>
+    <span class="hidden sm:inline text-dhaba-gold">|</span>
+    <span class="hidden sm:inline ml-1.5 italic text-dhaba-gold">"Swad Bhi... Sehat Bhi..."</span>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-dhaba-dark/95 backdrop-blur-md border-b border-dhaba-gold/25 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Logo -->
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-dhaba-gold to-dhaba-ember flex items-center justify-center text-dhaba-dark font-bold text-xl sm:text-2xl shadow-md group-hover:scale-105 transition">
+          ॐ
+        </div>
+        <div>
+          <span class="font-display font-black text-lg sm:text-2xl tracking-wider text-dhaba-gold block leading-none">
+            OMKAR DHABA
+          </span>
+          <span class="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-dhaba-muted block mt-0.5">
+            Taste The Real Dhaba
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-dhaba-cream/90">
+        <a href="#menu" class="hover:text-dhaba-gold transition">Digital Menu</a>
+        <a href="#specialties" class="hover:text-dhaba-gold transition">Dhaba Specials</a>
+        <a href="#visit" class="hover:text-dhaba-gold transition">Visit & Contact</a>
+      </nav>
+
+      <!-- Actions: Language Display Toggle & Order Cart Button -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          id="langToggleBtn"
+          onclick="toggleLanguageMode()"
+          title="Switch Language Emphasis"
+          class="px-3 py-2 rounded-xl bg-dhaba-wood border border-dhaba-gold/35 text-xs sm:text-sm font-medium text-dhaba-gold hover:bg-dhaba-gold hover:text-dhaba-dark transition flex items-center gap-1.5"
+        >
+          <i class="fa-solid fa-language"></i>
+          <span id="langToggleLabel">EN + मराठी</span>
+        </button>
+
+        <button
+          onclick="toggleCartDrawer(true)"
+          class="relative px-3.5 sm:px-4 py-2 rounded-xl bg-dhaba-gold text-dhaba-dark font-semibold text-xs sm:text-sm hover:bg-amber-400 transition shadow-md flex items-center gap-2"
+        >
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="hidden sm:inline">My Order</span>
+          <span id="navCartCount" class="bg-dhaba-dark text-dhaba-gold text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative overflow-hidden pt-10 pb-14 sm:pt-16 sm:pb-20 px-4 sm:px-6 lg:px-8 border-b border-dhaba-gold/20">
+    <!-- Decorative Lantern / Spice Glows -->
+    <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[560px] h-[280px] bg-dhaba-gold/15 blur-[110px] rounded-full pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto text-center relative z-10">
+      <!-- Om & Hanging Lantern Accents -->
+      <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-dhaba-wood/90 border border-dhaba-gold/35 text-dhaba-gold text-xs sm:text-sm font-medium mb-5 shadow">
+        <i class="fa-solid fa-fire-flame-curved text-dhaba-ember"></i>
+        <span>Desi Swad • Tandoori • Nonveg Special</span>
+        <i class="fa-solid fa-fire-flame-curved text-dhaba-ember"></i>
+      </div>
+
+      <!-- Main Title matching menu card -->
+      <div class="mb-3">
+        <span class="block text-2xl sm:text-3xl text-dhaba-gold font-bold mb-1">ॐ</span>
+        <h1 class="font-display font-black text-4xl sm:text-6xl md:text-7xl tracking-wider text-dhaba-gold hero-glow">
+          OMKAR DHABA
+        </h1>
+      </div>
+
+      <!-- Gold Ribbon Subtitle -->
+      <div class="inline-block gold-brush-banner px-6 py-2 rounded-xl font-bold text-xs sm:text-base tracking-widest uppercase my-3 transform -rotate-1">
+        Tasty Food • Fresh Food • Hygienic
+      </div>
+
+      <p class="max-w-2xl mx-auto text-dhaba-muted text-sm sm:text-lg mt-4 leading-relaxed">
+        Authentic rustic Dhaba flavors crafted with fresh chicken, hand-ground pure spices, and sizzling tandoor smoke.
+        <span class="text-dhaba-cream font-medium block sm:inline">देसी खाना — देसी मजा!</span>
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5 sm:gap-4">
+        <a
+          href="#menu"
+          class="px-7 py-3.5 rounded-2xl bg-dhaba-gold text-dhaba-dark font-bold text-sm sm:text-base hover:bg-amber-400 transition shadow-lg shadow-dhaba-gold/20 flex items-center gap-2"
+        >
+          <i class="fa-solid fa-utensils"></i>
+          <span>Explore Full Menu</span>
+        </a>
+
+        <button
+          onclick="openDirectWhatsApp()"
+          class="px-7 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm sm:text-base transition shadow-lg shadow-emerald-900/40 flex items-center gap-2"
+        >
+          <i class="fa-brands fa-whatsapp text-lg"></i>
+          <span>Order on WhatsApp</span>
+        </button>
+      </div>
+
+      <!-- Menu Card Feature Badges -->
+      <div class="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 max-w-4xl mx-auto">
+        <div class="dhaba-card rounded-2xl p-4 flex flex-col items-center text-center">
+          <div class="w-11 h-11 rounded-full bg-dhaba-ember/20 border border-dhaba-ember/50 flex items-center justify-center text-dhaba-gold text-lg mb-2.5">
+            <i class="fa-solid fa-drumstick-bite"></i>
+          </div>
+          <span class="font-bold text-xs sm:text-sm tracking-wide text-dhaba-cream uppercase">Fresh Chicken</span>
+          <span class="text-[11px] text-dhaba-muted mt-0.5">Daily Farm Fresh</span>
+        </div>
+
+        <div class="dhaba-card rounded-2xl p-4 flex flex-col items-center text-center">
+          <div class="w-11 h-11 rounded-full bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-400 text-lg mb-2.5">
+            <i class="fa-solid fa-mortar-pestle"></i>
+          </div>
+          <span class="font-bold text-xs sm:text-sm tracking-wide text-dhaba-cream uppercase">Pure Spices</span>
+          <span class="text-[11px] text-dhaba-muted mt-0.5">Authentic Desi Masala</span>
+        </div>
+
+        <div class="dhaba-card rounded-2xl p-4 flex flex-col items-center text-center">
+          <div class="w-11 h-11 rounded-full bg-dhaba-gold/15 border border-dhaba-gold/45 flex items-center justify-center text-dhaba-gold text-lg mb-2.5">
+            <i class="fa-solid fa-fire"></i>
+          </div>
+          <span class="font-bold text-xs sm:text-sm tracking-wide text-dhaba-cream uppercase">Authentic Taste</span>
+          <span class="text-[11px] text-dhaba-muted mt-0.5">Smoky Tandoor & Handi</span>
+        </div>
+
+        <div class="dhaba-card rounded-2xl p-4 flex flex-col items-center text-center">
+          <div class="w-11 h-11 rounded-full bg-amber-500/15 border border-amber-500/45 flex items-center justify-center text-amber-300 text-lg mb-2.5">
+            <i class="fa-solid fa-bell-concierge"></i>
+          </div>
+          <span class="font-bold text-xs sm:text-sm tracking-wide text-dhaba-cream uppercase">Taste The Real Dhaba</span>
+          <span class="text-[11px] text-dhaba-muted mt-0.5">Good Food • Good Mood</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Digital Menu Section -->
+  <section id="menu" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <!-- Section Heading -->
+    <div class="text-center mb-8 sm:mb-10">
+      <span class="text-xs uppercase tracking-[0.25em] text-dhaba-gold font-semibold">Official Menu Card</span>
+      <h2 class="font-display font-black text-3xl sm:text-5xl text-dhaba-cream mt-1">
+        OMKAR DHABA MENU
+      </h2>
+      <p class="text-dhaba-muted text-sm sm:text-base mt-2 max-w-xl mx-auto">
+        Search dishes in English or मराठी/हिंदी, choose <span class="text-dhaba-gold font-medium">Half</span> or <span class="text-dhaba-gold font-medium">Full</span> portions, and build your WhatsApp order list.
+      </p>
+    </div>
+
+    <!-- Search & Quick Filter Bar -->
+    <div class="dhaba-card rounded-2xl p-4 sm:p-5 mb-6 sticky top-16 sm:top-20 z-30 backdrop-blur-xl">
+      <div class="flex flex-col md:flex-row gap-3.5 items-stretch md:items-center justify-between">
+        <!-- Bilingual Search Input -->
+        <div class="relative flex-1">
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-dhaba-gold"></i>
+          <input
+            type="text"
+            id="menuSearchInput"
+            oninput="handleSearch(this.value)"
+            placeholder="Search dish in English or मराठी (e.g., Chicken Handi, तंदूरी, Lolipop, Biryani/Rice)..."
+            class="w-full pl-11 pr-10 py-3 rounded-xl bg-dhaba-dark/90 border border-dhaba-gold/30 text-dhaba-cream placeholder-dhaba-muted/70 text-sm focus:outline-none focus:border-dhaba-gold transition"
+          />
+          <button
+            id="clearSearchBtn"
+            onclick="clearSearch()"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-dhaba-muted hover:text-dhaba-gold p-1"
+            aria-label="Clear search"
+          >
+            <i class="fa-solid fa-circle-xmark"></i>
+          </button>
+        </div>
+
+        <!-- Dish Count Badge -->
+        <div class="flex items-center justify-between md:justify-end gap-3 text-xs sm:text-sm text-dhaba-muted px-1">
+          <span>Showing <strong id="visibleDishCount" class="text-dhaba-gold">81</strong> dishes</span>
+          <span class="text-dhaba-gold/40">|</span>
+          <span class="text-dhaba-cream/80"><i class="fa-solid fa-indian-rupee-sign text-dhaba-gold mr-1"></i>All prices in INR</span>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-4 mt-3 border-t border-dhaba-gold/15">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+
+    <!-- Menu Items Container -->
+    <div id="menuSectionsContainer" class="space-y-10">
+      <!-- Menu category cards rendered here via JS -->
+    </div>
+
+    <!-- Empty Search State -->
+    <div id="emptySearchState" class="hidden dhaba-card rounded-3xl p-10 text-center my-8">
+      <div class="w-16 h-16 rounded-full bg-dhaba-gold/15 text-dhaba-gold flex items-center justify-center text-2xl mx-auto mb-4">
+        <i class="fa-solid fa-bowl-food"></i>
+      </div>
+      <h3 class="font-display text-xl font-bold text-dhaba-cream">No matching dish found</h3>
+      <p class="text-dhaba-muted text-sm mt-1">Try searching another keyword or reset your filters.</p>
+      <button onclick="resetAllFilters()" class="mt-4 px-5 py-2.5 rounded-xl bg-dhaba-gold text-dhaba-dark font-semibold text-sm hover:bg-amber-400 transition">
+        Show All Dishes
+      </button>
+    </div>
+  </section>
+
+  <!-- About & Dhaba Specialties Banner -->
+  <section id="specialties" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 border-t border-dhaba-gold/20 bg-dhaba-charcoal/60">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-dhaba-gold/15 border border-dhaba-gold/30 text-dhaba-gold text-xs font-semibold uppercase tracking-wider">
+            <i class="fa-solid fa-star"></i> Why Food Lovers Choose Us
+          </div>
+          <h2 class="font-display font-black text-3xl sm:text-4xl text-dhaba-gold leading-tight">
+            DESI KHANA — DESI MAZA
+          </h2>
+          <p class="text-dhaba-cream/90 text-sm sm:text-base leading-relaxed">
+            At <strong class="text-dhaba-gold">Omkar Dhaba</strong>, every handi is slow-cooked with rich rustic masalas, every tandoori skewer is roasted over glowing charcoal, and every Chinese & rice platter is tossed fresh on high flame. Whether you're dining with family or ordering a feast for friends, we bring authentic highway-dhaba warmth straight to your plate.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2">
+            <div class="p-4 rounded-2xl bg-dhaba-dark/80 border border-dhaba-gold/20">
+              <div class="text-dhaba-gold font-bold text-base mb-1">🔥 Tandoori & Kababs</div>
+              <p class="text-xs text-dhaba-muted">Pahadi, Banjara, Malai, Allfam & classic Chicken Tanduri.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-dhaba-dark/80 border border-dhaba-gold/20">
+              <div class="text-dhaba-gold font-bold text-base mb-1">🍲 Signature Handis</div>
+              <p class="text-xs text-dhaba-muted">Matka Dum Handi, Agari Handi, Chicken Maratha & Kolhapuri.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-dhaba-dark/80 border border-dhaba-gold/20">
+              <div class="text-dhaba-gold font-bold text-base mb-1">🍜 Indo-Chinese</div>
+              <p class="text-xs text-dhaba-muted">Kapsa Rice, Tripal Rice, Lolipop Oil Fry & Manchav Soup.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Quote Card matching physical menu -->
+        <div class="lg:col-span-5">
+          <div class="dhaba-card rounded-3xl p-6 sm:p-8 border-2 border-dhaba-gold/40 relative overflow-hidden">
+            <div class="absolute -right-8 -bottom-8 text-8xl text-dhaba-gold/10 font-display font-black select-none">ॐ</div>
+            <div class="flex items-center justify-between border-b border-dhaba-gold/20 pb-4 mb-5">
+              <div>
+                <span class="text-xs uppercase tracking-widest text-dhaba-gold font-bold">Dhaba Promise</span>
+                <h3 class="font-display text-2xl font-black text-dhaba-cream mt-0.5">Good Food, Good Mood</h3>
+              </div>
+              <span class="w-12 h-12 rounded-2xl bg-dhaba-gold text-dhaba-dark flex items-center justify-center text-xl font-bold shadow">
+                <i class="fa-solid fa-heart"></i>
+              </span>
+            </div>
+
+            <ul class="space-y-3.5 text-sm">
+              <li class="flex items-center gap-3">
+                <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs"><i class="fa-solid fa-check"></i></span>
+                <span><strong>Spicy • Tasty • Healthy</strong> — Balanced homestyle spices</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs"><i class="fa-solid fa-check"></i></span>
+                <span><strong>Half & Full Portions</strong> — Perfect for solo meals or group feasts</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs"><i class="fa-solid fa-check"></i></span>
+                <span><strong>Hygienic Kitchen</strong> — Prepared fresh on order</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs"><i class="fa-solid fa-check"></i></span>
+                <span><strong>Quick Takeaway & Dine-In</strong> — Family & friends friendly</span>
+              </li>
+            </ul>
+
+            <div class="mt-6 pt-4 border-t border-dhaba-gold/20 flex items-center justify-between text-xs text-dhaba-gold font-semibold uppercase tracking-wider">
+              <span>• Omkar Dhaba •</span>
+              <span>Swad Bhi... Sehat Bhi...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit, Hours & Contact Section (Ready to customize) -->
+  <section id="visit" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="text-center mb-10">
+      <span class="text-xs uppercase tracking-[0.25em] text-dhaba-gold font-semibold">Dine-In & Takeaway</span>
+      <h2 class="font-display font-black text-3xl sm:text-4xl text-dhaba-cream mt-1">VISIT OMKAR DHABA</h2>
+      <p class="text-dhaba-muted text-sm mt-2">
+        Drop by anytime for hot tandoori, handi & desi meals — open day and night.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <!-- Location Card -->
+      <div class="dhaba-card rounded-2xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-dhaba-gold/15 border border-dhaba-gold/35 text-dhaba-gold flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-location-dot"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-dhaba-cream">Our Location</h3>
+          <p id="dhabaAddressText" class="text-dhaba-muted text-sm mt-2 leading-relaxed">
+            Omkar Dhaba,<br />
+            Kharbao, Maharashtra 421302, India
+          </p>
+        </div>
+        <a
+          href="https://maps.app.goo.gl/3d2nfxjMjvnkz51y6"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-5 inline-flex items-center gap-2 text-dhaba-gold hover:text-amber-300 text-sm font-semibold"
+        >
+          <span>Open in Google Maps</span>
+          <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+        </a>
+      </div>
+
+      <!-- Opening Hours Card -->
+      <div class="dhaba-card rounded-2xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-dhaba-ember/15 border border-dhaba-ember/35 text-dhaba-ember flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-clock"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-dhaba-cream">Opening Hours</h3>
+          <p class="text-dhaba-muted text-sm mt-2 leading-relaxed">
+            <strong class="text-dhaba-cream">Monday – Sunday:</strong><br />
+            Open 24 Hours (Day & Night Service)
+          </p>
+        </div>
+        <div class="mt-5 inline-flex items-center gap-2 text-emerald-400 text-xs font-semibold uppercase tracking-wider">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          <span>Open 24/7 • Fresh Food Always</span>
+        </div>
+      </div>
+
+      <!-- Phone & WhatsApp Card -->
+      <div class="dhaba-card rounded-2xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-phone-volume"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-dhaba-cream">Call / WhatsApp Order</h3>
+          <p class="text-dhaba-muted text-sm mt-2 leading-relaxed">
+            Call ahead for family table booking or quick parcel pickup:<br />
+            <strong id="displayPhoneNumber" class="text-dhaba-gold text-base">+91 87668 59445</strong>
+          </p>
+        </div>
+        <div class="mt-5 flex items-center gap-3">
+          <a
+            href="tel:+918766859445"
+            class="px-4 py-2 rounded-xl bg-dhaba-wood border border-dhaba-gold/35 text-dhaba-cream text-xs font-semibold hover:border-dhaba-gold transition"
+          >
+            <i class="fa-solid fa-phone mr-1 text-dhaba-gold"></i> Call Now
+          </a>
+          <button
+            onclick="openDirectWhatsApp()"
+            class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition"
+          >
+            <i class="fa-brands fa-whatsapp mr-1"></i> WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer matching physical menu card sign-off -->
+  <footer class="border-t border-dhaba-gold/25 bg-dhaba-dark py-10 px-4 text-center">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-dhaba-gold text-2xl font-bold mb-1">ॐ</div>
+      <h3 class="font-display font-black text-2xl sm:text-3xl text-dhaba-gold tracking-wider">
+        OMKAR DHABA
+      </h3>
+      <p class="text-xs sm:text-sm uppercase tracking-[0.22em] text-dhaba-cream/80 mt-2">
+        Desi Swad • Tandoori • Nonveg Special
+      </p>
+      <div class="my-5 inline-block px-6 py-2 rounded-full border border-dhaba-gold/40 bg-dhaba-wood/70 text-dhaba-gold font-display font-bold text-sm sm:text-base tracking-widest">
+        ✦ THANK YOU! VISIT AGAIN ✦
+      </div>
+      <p class="text-xs text-dhaba-muted mt-3">
+        © <span id="currentYear"></span> Omkar Dhaba. All Rights Reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Order Bar -->
+  <div
+    id="mobileBottomCartBar"
+    class="fixed bottom-3 left-3 right-3 z-40 md:hidden transition-all duration-300 translate-y-24 opacity-0 pointer-events-none"
+  >
+    <button
+      onclick="toggleCartDrawer(true)"
+      class="w-full py-3.5 px-5 rounded-2xl bg-dhaba-gold text-dhaba-dark font-bold shadow-2xl flex items-center justify-between border border-amber-200"
+    >
+      <div class="flex items-center gap-2.5">
+        <span id="mobileBarCount" class="bg-dhaba-dark text-dhaba-gold text-xs font-extrabold px-2.5 py-1 rounded-lg">0</span>
+        <span class="text-sm">View Selected Items</span>
+      </div>
+      <div class="flex items-center gap-2 text-sm font-extrabold">
+        <span id="mobileBarTotal">₹0</span>
+        <i class="fa-solid fa-chevron-right text-xs"></i>
+      </div>
+    </button>
+  </div>
+
+  <!-- Slide-Over Order / WhatsApp Enquiry Drawer -->
+  <div id="cartDrawerBackdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden"></div>
+
+  <aside
+    id="cartDrawer"
+    class="fixed top-0 right-0 h-full w-full max-w-md bg-dhaba-charcoal border-l border-dhaba-gold/30 z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl"
+  >
+    <!-- Drawer Header -->
+    <div class="p-5 border-b border-dhaba-gold/20 flex items-center justify-between bg-dhaba-dark">
+      <div>
+        <h3 class="font-display font-bold text-lg text-dhaba-gold flex items-center gap-2">
+          <i class="fa-solid fa-receipt"></i> Your Dhaba Order List
+        </h3>
+        <p class="text-xs text-dhaba-muted">Review Half/Full items & send via WhatsApp</p>
+      </div>
+      <button
+        onclick="toggleCartDrawer(false)"
+        class="w-9 h-9 rounded-xl bg-dhaba-wood text-dhaba-cream hover:text-dhaba-gold flex items-center justify-center"
+        aria-label="Close order drawer"
+      >
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Drawer Items List -->
+    <div id="cartItemsList" class="flex-1 overflow-y-auto p-5 space-y-3">
+      <!-- Populated dynamically -->
+    </div>
+
+    <!-- Drawer Footer & WhatsApp Send -->
+    <div class="p-5 border-t border-dhaba-gold/25 bg-dhaba-dark space-y-3">
+      <!-- Optional Customer Note / Table or Delivery Info -->
+      <div>
+        <label for="orderNoteInput" class="block text-xs text-dhaba-muted mb-1">
+          Customer Name / Table No. / Parcel Note (Optional)
+        </label>
+        <input
+          type="text"
+          id="orderNoteInput"
+          placeholder="e.g., Rahul - Takeaway Parcel / Table 4"
+          class="w-full px-3.5 py-2 rounded-xl bg-dhaba-wood border border-dhaba-gold/25 text-xs sm:text-sm text-dhaba-cream placeholder-dhaba-muted/60 focus:outline-none focus:border-dhaba-gold"
+        />
+      </div>
+
+      <div class="flex items-center justify-between text-base font-bold pt-1">
+        <span class="text-dhaba-cream">Estimated Total:</span>
+        <span id="cartTotalAmount" class="text-xl text-dhaba-gold">₹0</span>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2 pt-1">
+        <button
+          onclick="clearCart()"
+          class="col-span-1 py-3 px-3 rounded-xl bg-dhaba-wood border border-dhaba-gold/25 text-dhaba-muted hover:text-red-400 text-xs font-semibold transition"
+        >
+          Clear All
+        </button>
+        <button
+          onclick="sendOrderViaWhatsApp()"
+          class="col-span-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2 transition"
+        >
+          <i class="fa-brands fa-whatsapp text-lg"></i>
+          <span>Send Order on WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast Notification (Replaces alert) -->
+  <div
+    id="toastMessage"
+    class="fixed top-20 right-4 z-50 bg-dhaba-wood border border-dhaba-gold text-dhaba-cream px-4 py-3 rounded-xl shadow-2xl text-xs sm:text-sm font-medium flex items-center gap-2.5 transform translate-x-full opacity-0 transition-all duration-300 pointer-events-none"
+  >
+    <i class="fa-solid fa-circle-check text-dhaba-gold"></i>
+    <span id="toastText">Added to order list</span>
+  </div>
+
+  <!-- Complete Menu Data & Interactive App Logic -->
+  <script>
+    /**
+     * CONFIGURATION:
+     * WhatsApp number configured for Omkar Dhaba trial orders (+91 87668 59445).
+     */
+    const RESTAURANT_CONFIG = {
+      name: "OMKAR DHABA",
+      whatsappNumber: "918766859445",
+      currency: "₹"
+    };
+
+    /**
+     * COMPLETE MENU DATABASE (Extracted 100% accurately from all 4 uploaded Omkar Dhaba menu card pages)
+     */
+    const MENU_CATEGORIES = [
+      {
+        id: "starter",
+        title: "STARTER",
+        hindiTitle: "स्टार्टर",
+        icon: "fa-fire-flame-curved",
+        badge: "Crispy & Sizzling",
+        items: [
+          { id: "st-1", name: "DHABA CHILLI", hindi: "ढाबा चिल्ली", half: 380, full: 670 },
+          { id: "st-2", name: "CHATPATA", hindi: "चटपटा", half: 380, full: 700 },
+          { id: "st-3", name: "GOLDEN", hindi: "गोल्डन", half: 380, full: 700 },
+          { id: "st-4", name: "BARBECUE", hindi: "बार्बेक्यू", half: 380, full: 700 },
+          { id: "st-5", name: "BHUNA DRY", hindi: "भुना ड्राय", half: 380, full: 700 },
+          { id: "st-6", name: "DOUBLE EKKA", hindi: "डबल एक्का", half: 380, full: 700 },
+          { id: "st-7", name: "KASTURIK", hindi: "कस्तूरीक", half: 400, full: 750 },
+          { id: "st-8", name: "LEMON DRY", hindi: "लेमन ड्राय", half: 380, full: 700 },
+          { id: "st-9", name: "BULLET SIZZLER", hindi: "बुलेट सिजलर", half: 380, full: 700 },
+          { id: "st-10", name: "LUKHNOW DRY", hindi: "लखनऊ ड्राय", half: 380, full: 700 },
+          { id: "st-11", name: "DRY FRUIT", hindi: "ड्राय फ्रूट", half: 400, full: 750 },
+          { id: "st-12", name: "BANJARA DRY", hindi: "बंजारा ड्राय", half: 380, full: 700 },
+          { id: "st-13", name: "ONION DRY", hindi: "ऑनियन ड्राय", half: 380, full: 700 },
+          { id: "st-14", name: "ONION GARLIC DRY", hindi: "ऑनियन गार्लिक", half: 380, full: 700 },
+          { id: "st-15", name: "KALIMIRI", hindi: "कालिमिरी", half: 400, full: 750 },
+          { id: "st-16", name: "ZIKKA SPECIAL", hindi: "झिंक्का स्पेशल", half: 380, full: 700 },
+          { id: "st-17", name: "AREBIC CIRAMIX", hindi: "अरेबिक सिरामिक्स", half: 380, full: 700 },
+          { id: "st-18", name: "CHICKEN CHEESE ROLL", hindi: "चिकन चीज रोल", half: 400, full: 800 },
+          { id: "st-19", name: "TAWA CHICKEN", hindi: "तवा चिकन", half: 380, full: 700 }
+        ]
+      },
+      {
+        id: "tanduri",
+        title: "TANDURI / KABAB",
+        hindiTitle: "तंदूरी / कबाब",
+        icon: "fa-drumstick-bite",
+        badge: "Charcoal Roasted",
+        items: [
+          { id: "td-1", name: "CHICKEN TANDURI", hindi: "चिकन तंदूरी", half: 180, full: 360 },
+          { id: "td-2", name: "AARBI TANDURI", hindi: "अरेबी तंदूरी", half: 250, full: 500 },
+          { id: "td-3", name: "ALLFAM", hindi: "अलफाम", half: 270, full: 500 },
+          { id: "td-4", name: "KABAB", hindi: "कबाब", half: 160, full: 320 },
+          { id: "td-5", name: "BANJARA KABAB", hindi: "बंजारा कबाब", half: 180, full: 360 },
+          { id: "td-6", name: "BANJARA TANDURI", hindi: "बंजारा तंदूरी", half: 200, full: 400 },
+          { id: "td-7", name: "PAHADI KABAB", hindi: "पहाड़ी कबाब", half: 270, full: 500 },
+          { id: "td-8", name: "MALAI KABAB", hindi: "मलाई कबाब", half: 350, full: 700 },
+          { id: "td-9", name: "PAHADI TANDURI", hindi: "पहाड़ी तंदूरी", half: 300, full: 500 },
+          { id: "td-10", name: "LIVER PETA GREVI", hindi: "लिवर पेता ग्रेवी", half: null, full: 200 },
+          { id: "td-11", name: "LIVER PETA OIL FRY", hindi: "लिवर पेता ऑईल फ्राय", half: null, full: 150 },
+          { id: "td-12", name: "CHANA KOILWADA", hindi: "चना कोलीवाडा", half: null, full: 120 },
+          { id: "td-13", name: "CHICKEN PAKODA", hindi: "चिकन पकोडा", half: 250, full: 500 },
+          { id: "td-14", name: "LIVER PETA MASALA", hindi: "लिवर पेता मसाला", half: null, full: 180 },
+          { id: "td-15", name: "LIVER PETA TANDURI", hindi: "लिवर पेता तंदूरी", half: null, full: 300 }
+        ]
+      },
+      {
+        id: "main-course",
+        title: "HANDI & MAIN COURSE",
+        hindiTitle: "चिकन हंडी व ग्रेव्ही",
+        icon: "fa-bowl-rice",
+        badge: "Nonveg Special",
+        items: [
+          { id: "mc-1", name: "CHICKEN HANDI", hindi: "चिकन हंडी", half: 400, full: 700 },
+          { id: "mc-2", name: "LAPETA", hindi: "लपेटा", half: 400, full: 700 },
+          { id: "mc-3", name: "MURUMU MASALA", hindi: "मुरुमू मसाला", half: 400, full: 800 },
+          { id: "mc-4", name: "PATIALA", hindi: "पटियाला", half: 400, full: 700 },
+          { id: "mc-5", name: "BUTTER CHICKEN", hindi: "बटर चिकन", half: 350, full: 550 },
+          { id: "mc-6", name: "CHICKEN MASALA", hindi: "चिकन मसाला", half: 400, full: 700 },
+          { id: "mc-7", name: "CHICKEN SUKHA", hindi: "चिकन सुक्का", half: 400, full: 700 },
+          { id: "mc-8", name: "CHICKEN GREVI", hindi: "चिकन ग्रेवी", half: 400, full: 700 },
+          { id: "mc-9", name: "CHICKEN KOLHAPURI", hindi: "चिकन कोल्हापुरी", half: 400, full: 700 },
+          { id: "mc-10", name: "MATKA DUM HANDI", hindi: "मटका दम हंडी", half: 400, full: 700 },
+          { id: "mc-11", name: "AGARI HANDI", hindi: "आगरी हंडी", half: 400, full: 700 },
+          { id: "mc-12", name: "CHICKEN AFGHANI", hindi: "चिकन अफगानी", half: 400, full: 700 },
+          { id: "mc-13", name: "CHICKEN MURGA MASALA", hindi: "चिकन मुर्गा मसाला", half: 400, full: 700 },
+          { id: "mc-14", name: "CHICKEN MARATHA", hindi: "चिकन मराठा", half: 400, full: 700 },
+          { id: "mc-15", name: "CHICKEN KADHAI", hindi: "चिकन कढाई", half: 400, full: 700 },
+          { id: "mc-16", name: "CHICKEN HAYDRABADI", hindi: "चिकन हैदराबादी", half: 400, full: 700 },
+          { id: "mc-17", name: "CHICKEN NAVABI", hindi: "चिकन नवाबी", half: 400, full: 700 },
+          { id: "mc-18", name: "EGG GREVI", hindi: "अंडा ग्रेवी", half: 150, full: 300 }
+        ]
+      },
+      {
+        id: "rice",
+        title: "RICE",
+        hindiTitle: "राईस",
+        icon: "fa-plate-wheat",
+        badge: "Tasty Rice",
+        items: [
+          { id: "rc-1", name: "CHICKEN FRY RICE", hindi: "चिकन फ्राय राईस", half: 100, full: 200 },
+          { id: "rc-2", name: "HONGKONG RICE", hindi: "हाँगकाँग राईस", half: null, full: 180 },
+          { id: "rc-3", name: "KAPSA RICE", hindi: "कापसा राईस", half: null, full: 1000 },
+          { id: "rc-4", name: "SINGAPURI RICE", hindi: "सिंगापुरी राईस", half: 130, full: 210 },
+          { id: "rc-5", name: "SHEJWAN RICE", hindi: "शेजवान राईस", half: 120, full: 240 },
+          { id: "rc-6", name: "JIRA RICE", hindi: "जिरा राईस", half: 70, full: 130 },
+          { id: "rc-7", name: "STEAM RICE", hindi: "स्टीम राईस", half: 60, full: 120 },
+          { id: "rc-8", name: "TRIPAL RICE", hindi: "ट्रिपल राईस", half: null, full: 250 }
+        ]
+      },
+      {
+        id: "noodles",
+        title: "NOODLES",
+        hindiTitle: "नुडल्स",
+        icon: "fa-utensils",
+        badge: "Hot & Spicy",
+        items: [
+          { id: "nd-1", name: "CHICKEN FRY NOODLES", hindi: "फ्राय नुडल्स", half: 100, full: 200 },
+          { id: "nd-2", name: "HONGKONG NOODLES", hindi: "हाँगकाँग नुडल्स", half: null, full: 300 },
+          { id: "nd-3", name: "SINGAPURI NOODLES", hindi: "सिंगापुरी नुडल्स", half: 150, full: 300 },
+          { id: "nd-4", name: "SHEJWAN NOODLES", hindi: "शेजवान नुडल्स", half: 120, full: 240 }
+        ]
+      },
+      {
+        id: "soup",
+        title: "SOUP",
+        hindiTitle: "सूप",
+        icon: "fa-mug-hot",
+        badge: "Warm & Healthy",
+        items: [
+          { id: "sp-1", name: "CHICKEN MANCHAV SOUP", hindi: "चिकन मनचाव सूप", half: null, full: 110 },
+          { id: "sp-2", name: "KILLAR SOUP", hindi: "किल्लर सूप", half: null, full: 110 },
+          { id: "sp-3", name: "COUTANSAR SOUP", hindi: "कॉउंटसर सूप", half: null, full: 110 }
+        ]
+      },
+      {
+        id: "chinese",
+        title: "CHINESE",
+        hindiTitle: "चायनीज",
+        icon: "fa-pepper-hot",
+        badge: "Chinese Special",
+        items: [
+          { id: "ch-1", name: "CHICKEN CHILLI", hindi: "चिकन चिली", half: null, full: 180 },
+          { id: "ch-2", name: "LOLIPOP GREVI", hindi: "लॉलीपॉप ग्रेवी", half: 120, full: 240 },
+          { id: "ch-3", name: "LOLIPOP OIL FRY", hindi: "लॉलीपॉप ऑईल फ्राय", half: 100, full: 200 },
+          { id: "ch-4", name: "KRISPI", hindi: "क्रिस्पी", half: null, full: 200 },
+          { id: "ch-5", name: "CHILLI GREVI", hindi: "चिली ग्रेवी", half: null, full: 240 },
+          { id: "ch-6", name: "HADDI CHILLI", hindi: "हड्डी चिल्ली", half: 150, full: 300 }
+        ]
+      }
+    ];
+
+    // Application State
+    let selectedCategory = "all";
+    let searchQuery = "";
+    let languageMode = "both"; // "both" | "hindi-primary"
+    let cart = []; // Array of { key, id, name, hindi, portion, price, qty }
+    let toastTimer = null;
+
+    /**
+     * Initialize Page on Load
+     */
+    document.addEventListener("DOMContentLoaded", () => {
+      try {
+        document.getElementById("currentYear").textContent = new Date().getFullYear();
+        renderCategoryTabs();
+        renderMenu();
+        updateCartUI();
+      } catch (err) {
+        console.error("Initialization error:", err);
+      }
+    });
+
+    /**
+     * Toggle Bilingual Display Priority
+     */
+    function toggleLanguageMode() {
+      languageMode = languageMode === "both" ? "hindi-primary" : "both";
+      const labelEl = document.getElementById("langToggleLabel");
+      if (labelEl) {
+        labelEl.textContent = languageMode === "both" ? "EN + मराठी" : "मराठी + EN";
+      }
+      renderMenu();
+      showToast(languageMode === "both" ? "Showing English + मराठी" : "Showing मराठी + English");
+    }
+
+    /**
+     * Render Horizontal Category Filter Pills
+     */
+    function renderCategoryTabs() {
+      const container = document.getElementById("categoryTabs");
+      if (!container) return;
+
+      const totalItems = MENU_CATEGORIES.reduce((sum, cat) => sum + cat.items.length, 0);
+      const tabs = [
+        { id: "all", title: "ALL ITEMS", hindiTitle: "सर्व मेनू", count: totalItems },
+        ...MENU_CATEGORIES.map((c) => ({
+          id: c.id,
+          title: c.title,
+          hindiTitle: c.hindiTitle,
+          count: c.items.length
+        }))
+      ];
+
+      container.innerHTML = tabs
+        .map((tab) => {
+          const isActive = selectedCategory === tab.id;
+          return `
+            <button
+              onclick="selectCategory('${tab.id}')"
+              class="shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 border ${
+                isActive
+                  ? "bg-dhaba-gold text-dhaba-dark border-dhaba-gold shadow-md"
+                  : "bg-dhaba-dark/70 text-dhaba-cream/85 border-dhaba-gold/20 hover:border-dhaba-gold/60"
+              }"
+            >
+              <span>${tab.title}</span>
+              <span class="text-[11px] opacity-80 font-hindi">(${tab.hindiTitle})</span>
+              <span class="px-1.5 py-0.5 rounded-md text-[10px] ${
+                isActive ? "bg-dhaba-dark text-dhaba-gold" : "bg-dhaba-wood text-dhaba-muted"
+              }">${tab.count}</span>
+            </button>
+          `;
+        })
+        .join("");
+    }
+
+    function selectCategory(catId) {
+      selectedCategory = catId;
+      renderCategoryTabs();
+      renderMenu();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      const clearBtn = document.getElementById("clearSearchBtn");
+      if (clearBtn) {
+        clearBtn.classList.toggle("hidden", searchQuery.length === 0);
+      }
+      renderMenu();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById("menuSearchInput");
+      if (input) input.value = "";
+      handleSearch("");
+    }
+
+    function resetAllFilters() {
+      selectedCategory = "all";
+      clearSearch();
+      renderCategoryTabs();
+      renderMenu();
+    }
+
+    /**
+     * Render Menu Categories & Dish Cards
+     */
+    function renderMenu() {
+      const container = document.getElementById("menuSectionsContainer");
+      const emptyState = document.getElementById("emptySearchState");
+      const countEl = document.getElementById("visibleDishCount");
+      if (!container) return;
+
+      let totalVisible = 0;
+      const htmlParts = [];
+
+      MENU_CATEGORIES.forEach((category) => {
+        if (selectedCategory !== "all" && selectedCategory !== category.id) return;
+
+        const filteredItems = category.items.filter((item) => {
+          if (!searchQuery) return true;
+          return (
+            item.name.toLowerCase().includes(searchQuery) ||
+            item.hindi.toLowerCase().includes(searchQuery) ||
+            category.title.toLowerCase().includes(searchQuery)
+          );
+        });
+
+        if (filteredItems.length === 0) return;
+        totalVisible += filteredItems.length;
+
+        const cardsHtml = filteredItems
+          .map((item) => {
+            const primaryName = languageMode === "both" ? item.name : item.hindi;
+            const secondaryName = languageMode === "both" ? item.hindi : item.name;
+            const hasHalf = item.half !== null && item.half !== undefined;
+
+            return `
+              <div class="dhaba-card rounded-2xl p-4 sm:p-5 transition duration-200 flex flex-col justify-between gap-4">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <h4 class="font-bold text-base sm:text-lg text-dhaba-cream leading-snug">
+                      ${primaryName}
+                    </h4>
+                    <p class="font-hindi text-xs sm:text-sm text-dhaba-gold/90 mt-0.5">
+                      ${secondaryName}
+                    </p>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <span class="text-[10px] uppercase tracking-wider text-dhaba-muted block">
+                      ${hasHalf ? "Half / Full" : "Full Plate"}
+                    </span>
+                    <span class="font-extrabold text-sm sm:text-base text-dhaba-gold">
+                      ${hasHalf ? `₹${item.half} / ₹${item.full}` : `₹${item.full}`}
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Add Half / Full Buttons -->
+                <div class="grid ${hasHalf ? "grid-cols-2" : "grid-cols-1"} gap-2.5 pt-2 border-t border-dhaba-gold/15">
+                  ${
+                    hasHalf
+                      ? `
+                    <button
+                      onclick="addToCart('${item.id}', 'Half')"
+                      class="py-2.5 px-3 rounded-xl bg-dhaba-dark/90 hover:bg-dhaba-gold text-dhaba-cream hover:text-dhaba-dark border border-dhaba-gold/35 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 active:scale-95"
+                    >
+                      <i class="fa-solid fa-plus text-[10px]"></i>
+                      <span>Half ₹${item.half}</span>
+                    </button>
+                  `
+                      : ""
+                  }
+                  <button
+                    onclick="addToCart('${item.id}', 'Full')"
+                    class="py-2.5 px-3 rounded-xl bg-dhaba-gold/15 hover:bg-dhaba-gold text-dhaba-gold hover:text-dhaba-dark border border-dhaba-gold/45 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 active:scale-95"
+                  >
+                    <i class="fa-solid fa-plus text-[10px]"></i>
+                    <span>Full ₹${item.full}</span>
+                  </button>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        htmlParts.push(`
+          <div class="space-y-4">
+            <!-- Category Header Ribbon matching physical menu -->
+            <div class="gold-brush-banner rounded-2xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-xl bg-dhaba-dark text-dhaba-gold flex items-center justify-center text-base">
+                  <i class="fa-solid ${category.icon}"></i>
+                </span>
+                <div>
+                  <h3 class="font-display font-black text-lg sm:text-2xl tracking-wide leading-none">
+                    ${category.title} <span class="font-hindi font-bold text-base sm:text-xl">(${category.hindiTitle})</span>
+                  </h3>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-dhaba-dark/90 text-dhaba-gold text-xs font-bold uppercase tracking-wider">
+                ${category.badge} • ${filteredItems.length} Items
+              </span>
+            </div>
+
+            <!-- Dish Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${cardsHtml}
+            </div>
+          </div>
+        `);
+      });
+
+      container.innerHTML = htmlParts.join("");
+      if (countEl) countEl.textContent = totalVisible;
+      if (emptyState) {
+        emptyState.classList.toggle("hidden", totalVisible > 0);
+      }
+    }
+
+    /**
+     * Find Dish Helper
+     */
+    function findDishById(itemId) {
+      for (const cat of MENU_CATEGORIES) {
+        const found = cat.items.find((i) => i.id === itemId);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    /**
+     * Add Item to Order List
+     */
+    function addToCart(itemId, portion) {
+      const dish = findDishById(itemId);
+      if (!dish) return;
+
+      const price = portion === "Half" ? dish.half : dish.full;
+      if (price === null || price === undefined) return;
+
+      const key = `${itemId}-${portion}`;
+      const existing = cart.find((c) => c.key === key);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          key,
+          id: dish.id,
+          name: dish.name,
+          hindi: dish.hindi,
+          portion,
+          price,
+          qty: 1
+        });
+      }
+
+      updateCartUI();
+      showToast(`Added ${dish.name} (${portion}) — ₹${price}`);
+    }
+
+    /**
+     * Update Quantity or Remove Item
+     */
+    function changeCartQty(key, delta) {
+      const idx = cart.findIndex((c) => c.key === key);
+      if (idx === -1) return;
+
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      updateCartUI();
+    }
+
+    function clearCart() {
+      cart = [];
+      updateCartUI();
+      showToast("Order list cleared");
+    }
+
+    /**
+     * Refresh Cart Drawer, Nav Badge & Mobile Bottom Bar
+     */
+    function updateCartUI() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalAmount = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      const navCount = document.getElementById("navCartCount");
+      const mobileBar = document.getElementById("mobileBottomCartBar");
+      const mobileCount = document.getElementById("mobileBarCount");
+      const mobileTotal = document.getElementById("mobileBarTotal");
+      const totalAmountEl = document.getElementById("cartTotalAmount");
+      const listEl = document.getElementById("cartItemsList");
+
+      if (navCount) navCount.textContent = totalQty;
+      if (mobileCount) mobileCount.textContent = totalQty;
+      if (mobileTotal) mobileTotal.textContent = `₹${totalAmount}`;
+      if (totalAmountEl) totalAmountEl.textContent = `₹${totalAmount}`;
+
+      if (mobileBar) {
+        if (totalQty > 0) {
+          mobileBar.classList.remove("translate-y-24", "opacity-0", "pointer-events-none");
+        } else {
+          mobileBar.classList.add("translate-y-24", "opacity-0", "pointer-events-none");
+        }
+      }
+
+      if (!listEl) return;
+
+      if (cart.length === 0) {
+        listEl.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+            <div class="w-16 h-16 rounded-full bg-dhaba-wood border border-dhaba-gold/25 text-dhaba-gold flex items-center justify-center text-2xl mb-4">
+              <i class="fa-solid fa-bag-shopping"></i>
+            </div>
+            <h4 class="font-display font-bold text-lg text-dhaba-cream">Your order list is empty</h4>
+            <p class="text-xs text-dhaba-muted mt-1 max-w-xs">
+              Tap <strong>Half</strong> or <strong>Full</strong> on any dish from the menu to add it here and send on WhatsApp.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = cart
+        .map(
+          (item) => `
+          <div class="p-3.5 rounded-2xl bg-dhaba-wood/90 border border-dhaba-gold/25 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <h5 class="font-bold text-sm text-dhaba-cream truncate">${item.name}</h5>
+              <p class="text-xs text-dhaba-gold font-medium">
+                ${item.portion} • ₹${item.price} each
+              </p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button
+                onclick="changeCartQty('${item.key}', -1)"
+                class="w-7 h-7 rounded-lg bg-dhaba-dark border border-dhaba-gold/30 text-dhaba-cream hover:border-dhaba-gold flex items-center justify-center text-xs"
+                aria-label="Decrease quantity"
+              >
+                <i class="fa-solid fa-minus"></i>
+              </button>
+              <span class="w-6 text-center text-sm font-bold text-dhaba-cream">${item.qty}</span>
+              <button
+                onclick="changeCartQty('${item.key}', 1)"
+                class="w-7 h-7 rounded-lg bg-dhaba-gold text-dhaba-dark font-bold flex items-center justify-center text-xs"
+                aria-label="Increase quantity"
+              >
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    /**
+     * Open / Close Slide-Over Cart Drawer
+     */
+    function toggleCartDrawer(open) {
+      const backdrop = document.getElementById("cartDrawerBackdrop");
+      const drawer = document.getElementById("cartDrawer");
+      if (!backdrop || !drawer) return;
+
+      if (open) {
+        backdrop.classList.remove("hidden");
+        requestAnimationFrame(() => {
+          drawer.classList.remove("translate-x-full");
+        });
+      } else {
+        drawer.classList.add("translate-x-full");
+        setTimeout(() => {
+          backdrop.classList.add("hidden");
+        }, 280);
+      }
+    }
+
+    /**
+     * Direct WhatsApp Inquiry (General Order)
+     */
+    function openDirectWhatsApp() {
+      const message = encodeURIComponent(
+        `Namaste ${RESTAURANT_CONFIG.name}! 🙏\nI would like to place a food order / enquire about today's specials.`
+      );
+      window.open(`https://wa.me/${RESTAURANT_CONFIG.whatsappNumber}?text=${message}`, "_blank");
+    }
+
+    /**
+     * Format & Send Selected Items on WhatsApp (+91 87668 59445)
+     */
+    function sendOrderViaWhatsApp() {
+      if (cart.length === 0) {
+        showToast("Please add at least one dish first!");
+        return;
+      }
+
+      const noteInput = document.getElementById("orderNoteInput");
+      const note = noteInput ? noteInput.value.trim() : "";
+      const totalAmount = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      const itemLines = cart
+        .map(
+          (item, idx) =>
+            `${idx + 1}. *${item.name}* (${item.portion}) x ${item.qty} = ₹${item.price * item.qty}`
+        )
+        .join("\n");
+
+      let fullMessage = `ॐ *${RESTAURANT_CONFIG.name} - NEW ORDER* ॐ\n`;
+      fullMessage += `----------------------------------\n`;
+      fullMessage += `${itemLines}\n`;
+      fullMessage += `----------------------------------\n`;
+      fullMessage += `*Estimated Total: ₹${totalAmount}*\n`;
+      if (note) {
+        fullMessage += `*Customer / Note:* ${note}\n`;
+      }
+      fullMessage += `\nPlease confirm preparation time. Thank you!`;
+
+      const encoded = encodeURIComponent(fullMessage);
+      window.open(`https://wa.me/${RESTAURANT_CONFIG.whatsappNumber}?text=${encoded}`, "_blank");
+    }
+
+    /**
+     * Non-Blocking Toast Notification
+     */
+    function showToast(msg) {
+      const toast = document.getElementById("toastMessage");
+      const textEl = document.getElementById("toastText");
+      if (!toast || !textEl) return;
+
+      textEl.textContent = msg;
+      toast.classList.remove("translate-x-full", "opacity-0");
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("translate-x-full", "opacity-0");
+      }, 2400);
+    }
+  </script>
+</body>
+</html>
