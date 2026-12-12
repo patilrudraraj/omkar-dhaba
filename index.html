@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ॐ Omkar Dhaba | Desi Swad • Tandoori • Nonveg Special</title>
-  <meta name="description" content="Omkar Dhaba - Taste The Real Dhaba. Desi Swad, Tandoori, Nonveg Special, Handi, Chinese, Rice & Noodles." />
+  <meta name="description" content="Omkar Dhaba - Taste The Real Dhaba. Desi Swad, Tandoori, Nonveg Special, Handi, Chinese, Rice & Noodles in Kharbao, Maharashtra." />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Cinzel & Rozha One for authentic rustic display + Poppins & Noto Sans Devanagari for crisp bilingual legibility -->
+  <!-- Google Fonts: Cinzel & Rozha One for rustic display + Poppins & Noto Sans Devanagari for crisp bilingual legibility -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Rozha+One&display=swap" rel="stylesheet" />
@@ -89,14 +89,6 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-5px); }
-    }
-    .animate-float {
-      animation: floatSlow 3.5s ease-in-out infinite;
-    }
   </style>
 </head>
 <body class="font-sans antialiased selection:bg-dhaba-gold selection:text-dhaba-dark pb-24 md:pb-12">
@@ -160,18 +152,15 @@
 
   <!-- Hero Section -->
   <section id="top" class="relative overflow-hidden pt-10 pb-14 sm:pt-16 sm:pb-20 px-4 sm:px-6 lg:px-8 border-b border-dhaba-gold/20">
-    <!-- Decorative Lantern / Spice Glows -->
     <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[560px] h-[280px] bg-dhaba-gold/15 blur-[110px] rounded-full pointer-events-none"></div>
 
     <div class="max-w-6xl mx-auto text-center relative z-10">
-      <!-- Om & Hanging Lantern Accents -->
       <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-dhaba-wood/90 border border-dhaba-gold/35 text-dhaba-gold text-xs sm:text-sm font-medium mb-5 shadow">
         <i class="fa-solid fa-fire-flame-curved text-dhaba-ember"></i>
         <span>Desi Swad • Tandoori • Nonveg Special</span>
         <i class="fa-solid fa-fire-flame-curved text-dhaba-ember"></i>
       </div>
 
-      <!-- Main Title matching menu card -->
       <div class="mb-3">
         <span class="block text-2xl sm:text-3xl text-dhaba-gold font-bold mb-1">ॐ</span>
         <h1 class="font-display font-black text-4xl sm:text-6xl md:text-7xl tracking-wider text-dhaba-gold hero-glow">
@@ -179,7 +168,6 @@
         </h1>
       </div>
 
-      <!-- Gold Ribbon Subtitle -->
       <div class="inline-block gold-brush-banner px-6 py-2 rounded-xl font-bold text-xs sm:text-base tracking-widest uppercase my-3 transform -rotate-1">
         Tasty Food • Fresh Food • Hygienic
       </div>
@@ -196,7 +184,7 @@
           class="px-7 py-3.5 rounded-2xl bg-dhaba-gold text-dhaba-dark font-bold text-sm sm:text-base hover:bg-amber-400 transition shadow-lg shadow-dhaba-gold/20 flex items-center gap-2"
         >
           <i class="fa-solid fa-utensils"></i>
-          <span>Explore Full Menu</span>
+          <span>Explore Full Menu (81 Dishes)</span>
         </a>
 
         <button
@@ -247,14 +235,13 @@
 
   <!-- Interactive Digital Menu Section -->
   <section id="menu" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-    <!-- Section Heading -->
     <div class="text-center mb-8 sm:mb-10">
       <span class="text-xs uppercase tracking-[0.25em] text-dhaba-gold font-semibold">Official Menu Card</span>
       <h2 class="font-display font-black text-3xl sm:text-5xl text-dhaba-cream mt-1">
         OMKAR DHABA MENU
       </h2>
       <p class="text-dhaba-muted text-sm sm:text-base mt-2 max-w-xl mx-auto">
-        Search dishes in English or मराठी/हिंदी, choose <span class="text-dhaba-gold font-medium">Half</span> or <span class="text-dhaba-gold font-medium">Full</span> portions, and build your WhatsApp order list.
+        Search dishes in English or मराठी/हिंदी, choose <span class="text-dhaba-gold font-medium">Half</span> or <span class="text-dhaba-gold font-medium">Full</span> portions, and send your order request on WhatsApp.
       </p>
     </div>
 
@@ -268,7 +255,7 @@
             type="text"
             id="menuSearchInput"
             oninput="handleSearch(this.value)"
-            placeholder="Search dish in English or मराठी (e.g., Chicken Handi, तंदूरी, Lolipop, Biryani/Rice)..."
+            placeholder="Search dish in English or मराठी (e.g., Chicken Handi, तंदूरी, Lolipop, Rice)..."
             class="w-full pl-11 pr-10 py-3 rounded-xl bg-dhaba-dark/90 border border-dhaba-gold/30 text-dhaba-cream placeholder-dhaba-muted/70 text-sm focus:outline-none focus:border-dhaba-gold transition"
           />
           <button
@@ -297,7 +284,7 @@
 
     <!-- Menu Items Container -->
     <div id="menuSectionsContainer" class="space-y-10">
-      <!-- Menu category cards rendered here via JS -->
+      <!-- All 81 menu dishes rendered here via JS -->
     </div>
 
     <!-- Empty Search State -->
@@ -344,7 +331,6 @@
           </div>
         </div>
 
-        <!-- Visual Quote Card matching physical menu -->
         <div class="lg:col-span-5">
           <div class="dhaba-card rounded-3xl p-6 sm:p-8 border-2 border-dhaba-gold/40 relative overflow-hidden">
             <div class="absolute -right-8 -bottom-8 text-8xl text-dhaba-gold/10 font-display font-black select-none">ॐ</div>
@@ -387,7 +373,7 @@
     </div>
   </section>
 
-  <!-- Visit, Hours & Contact Section (Ready to customize) -->
+  <!-- Visit, Hours & Contact Section -->
   <section id="visit" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
     <div class="text-center mb-10">
       <span class="text-xs uppercase tracking-[0.25em] text-dhaba-gold font-semibold">Dine-In & Takeaway</span>
@@ -469,7 +455,7 @@
     </div>
   </section>
 
-  <!-- Footer matching physical menu card sign-off -->
+  <!-- Footer -->
   <footer class="border-t border-dhaba-gold/25 bg-dhaba-dark py-10 px-4 text-center">
     <div class="max-w-4xl mx-auto">
       <div class="text-dhaba-gold text-2xl font-bold mb-1">ॐ</div>
@@ -539,7 +525,6 @@
 
     <!-- Drawer Footer & WhatsApp Send -->
     <div class="p-5 border-t border-dhaba-gold/25 bg-dhaba-dark space-y-3">
-      <!-- Optional Customer Note / Table or Delivery Info -->
       <div>
         <label for="orderNoteInput" class="block text-xs text-dhaba-muted mb-1">
           Customer Name / Table No. / Parcel Note (Optional)
@@ -643,7 +628,7 @@
     };
 
     /**
-     * COMPLETE MENU DATABASE (Extracted 100% accurately from all 4 uploaded Omkar Dhaba menu card pages)
+     * COMPLETE MENU DATABASE (All 81 Dishes across 7 Categories from Omkar Dhaba's physical menu card)
      */
     const MENU_CATEGORIES = [
       {
@@ -1228,4 +1213,26 @@
     }
 
     function closeApprovalModal() {
-// ... existing code ... -->
+      const modal = document.getElementById("approvalModal");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    /**
+     * Smooth Toast Feedback
+     */
+    function showToast(text) {
+      const toast = document.getElementById("toastMessage");
+      const toastText = document.getElementById("toastText");
+      if (!toast || !toastText) return;
+
+      toastText.textContent = text;
+      toast.classList.remove("translate-x-full", "opacity-0");
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("translate-x-full", "opacity-0");
+      }, 2400);
+    }
+  </script>
+</body>
+</html>
