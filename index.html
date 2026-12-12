@@ -433,9 +433,9 @@
             Open 24 Hours (Day & Night Service)
           </p>
         </div>
-        <div class="mt-5 inline-flex items-center gap-2 text-emerald-400 text-xs font-semibold uppercase tracking-wider">
+        <div id="kitchenStatusBadge" class="mt-5 inline-flex items-center gap-2 text-emerald-400 text-xs font-semibold uppercase tracking-wider">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-          <span>Open 24/7 • Fresh Food Always</span>
+          <span>Kitchen Open • Accepting Order Requests</span>
         </div>
       </div>
 
@@ -557,6 +557,12 @@
         <span id="cartTotalAmount" class="text-xl text-dhaba-gold">₹0</span>
       </div>
 
+      <!-- Approval Disclaimer Banner -->
+      <div class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-200/90 flex items-start gap-2">
+        <i class="fa-solid fa-circle-info text-dhaba-gold mt-0.5"></i>
+        <span>Your order is confirmed <strong>only after</strong> our Dhaba manager/staff replies & approves on WhatsApp.</span>
+      </div>
+
       <div class="grid grid-cols-3 gap-2 pt-1">
         <button
           onclick="clearCart()"
@@ -565,15 +571,52 @@
           Clear All
         </button>
         <button
+          id="sendOrderBtn"
           onclick="sendOrderViaWhatsApp()"
           class="col-span-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2 transition"
         >
           <i class="fa-brands fa-whatsapp text-lg"></i>
-          <span>Send Order on WhatsApp</span>
+          <span>Request Order Approval</span>
         </button>
       </div>
     </div>
   </aside>
+
+  <!-- Order Request Sent / Awaiting Manager Approval Modal -->
+  <div id="approvalModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="dhaba-card max-w-md w-full rounded-3xl p-6 sm:p-7 border-2 border-dhaba-gold/50 text-center space-y-4">
+      <div class="w-16 h-16 rounded-full bg-amber-500/20 border border-dhaba-gold text-dhaba-gold flex items-center justify-center text-3xl mx-auto">
+        <i class="fa-solid fa-hourglass-half"></i>
+      </div>
+      <div>
+        <span class="px-3 py-1 rounded-full bg-amber-500/20 text-dhaba-gold text-[11px] font-bold uppercase tracking-wider">
+          Pending Dhaba Approval
+        </span>
+        <h3 class="font-display font-black text-2xl text-dhaba-cream mt-2">
+          Order Request Sent!
+        </h3>
+        <p id="approvalModalRef" class="text-xs text-dhaba-gold font-mono mt-1"></p>
+      </div>
+      <p class="text-xs sm:text-sm text-dhaba-muted leading-relaxed">
+        Your request has been forwarded to <strong class="text-dhaba-cream">Omkar Dhaba's WhatsApp</strong>. Please wait for our manager/worker to reply and confirm availability before assuming your order is placed.
+      </p>
+      <div class="grid grid-cols-2 gap-3 pt-2">
+        <a
+          href="tel:+918766859445"
+          class="py-3 px-4 rounded-xl bg-dhaba-wood border border-dhaba-gold/40 text-dhaba-gold font-semibold text-xs sm:text-sm hover:bg-dhaba-gold hover:text-dhaba-dark transition flex items-center justify-center gap-2"
+        >
+          <i class="fa-solid fa-phone"></i>
+          <span>Call Manager</span>
+        </a>
+        <button
+          onclick="closeApprovalModal()"
+          class="py-3 px-4 rounded-xl bg-dhaba-gold text-dhaba-dark font-bold text-xs sm:text-sm hover:bg-amber-400 transition"
+        >
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Toast Notification (Replaces alert) -->
   <div
@@ -588,12 +631,15 @@
   <script>
     /**
      * CONFIGURATION:
-     * WhatsApp number configured for Omkar Dhaba trial orders (+91 87668 59445).
+     * - whatsappNumber: Omkar Dhaba WhatsApp number (+91 87668 59445).
+     * - isKitchenOpen: Change to false anytime the hotel/kitchen is closed.
      */
     const RESTAURANT_CONFIG = {
       name: "OMKAR DHABA",
       whatsappNumber: "918766859445",
-      currency: "₹"
+      currency: "₹",
+      isKitchenOpen: true,
+      closedReason: "Sorry! Our kitchen is temporarily closed right now. Please call us or check back soon."
     };
 
     /**
@@ -751,6 +797,7 @@
     document.addEventListener("DOMContentLoaded", () => {
       try {
         document.getElementById("currentYear").textContent = new Date().getFullYear();
+        applyKitchenStatusUI();
         renderCategoryTabs();
         renderMenu();
         updateCartUI();
@@ -758,6 +805,25 @@
         console.error("Initialization error:", err);
       }
     });
+
+    /**
+     * Update UI if Owner switches isKitchenOpen to false
+     */
+    function applyKitchenStatusUI() {
+      const badge = document.getElementById("kitchenStatusBadge");
+      const sendBtn = document.getElementById("sendOrderBtn");
+      if (!RESTAURANT_CONFIG.isKitchenOpen) {
+        if (badge) {
+          badge.className = "mt-5 inline-flex items-center gap-2 text-red-400 text-xs font-semibold uppercase tracking-wider";
+          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-red-400"></span><span>Kitchen Temporarily Closed</span>`;
+        }
+        if (sendBtn) {
+          sendBtn.classList.remove("bg-emerald-600", "hover:bg-emerald-500");
+          sendBtn.classList.add("bg-red-700/80", "cursor-not-allowed");
+          sendBtn.innerHTML = `<i class="fa-solid fa-ban"></i><span>Kitchen Closed</span>`;
+        }
+      }
+    }
 
     /**
      * Toggle Bilingual Display Priority
@@ -773,44 +839,44 @@
     }
 
     /**
-     * Render Horizontal Category Filter Pills
+     * Render Category Filter Pills
      */
     function renderCategoryTabs() {
       const container = document.getElementById("categoryTabs");
       if (!container) return;
 
-      const totalItems = MENU_CATEGORIES.reduce((sum, cat) => sum + cat.items.length, 0);
-      const tabs = [
-        { id: "all", title: "ALL ITEMS", hindiTitle: "सर्व मेनू", count: totalItems },
-        ...MENU_CATEGORIES.map((c) => ({
-          id: c.id,
-          title: c.title,
-          hindiTitle: c.hindiTitle,
-          count: c.items.length
-        }))
-      ];
+      const allTab = `
+        <button
+          onclick="selectCategory('all')"
+          class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 ${
+            selectedCategory === "all"
+              ? "bg-dhaba-gold text-dhaba-dark shadow-md"
+              : "bg-dhaba-dark/80 text-dhaba-cream/80 border border-dhaba-gold/20 hover:border-dhaba-gold/50"
+          }"
+        >
+          <i class="fa-solid fa-layer-group"></i>
+          <span>All Menu (${MENU_CATEGORIES.reduce((s, c) => s + c.items.length, 0)})</span>
+        </button>
+      `;
 
-      container.innerHTML = tabs
-        .map((tab) => {
-          const isActive = selectedCategory === tab.id;
-          return `
-            <button
-              onclick="selectCategory('${tab.id}')"
-              class="shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 border ${
-                isActive
-                  ? "bg-dhaba-gold text-dhaba-dark border-dhaba-gold shadow-md"
-                  : "bg-dhaba-dark/70 text-dhaba-cream/85 border-dhaba-gold/20 hover:border-dhaba-gold/60"
-              }"
-            >
-              <span>${tab.title}</span>
-              <span class="text-[11px] opacity-80 font-hindi">(${tab.hindiTitle})</span>
-              <span class="px-1.5 py-0.5 rounded-md text-[10px] ${
-                isActive ? "bg-dhaba-dark text-dhaba-gold" : "bg-dhaba-wood text-dhaba-muted"
-              }">${tab.count}</span>
-            </button>
-          `;
-        })
-        .join("");
+      const categoryPills = MENU_CATEGORIES.map((cat) => {
+        const active = selectedCategory === cat.id;
+        return `
+          <button
+            onclick="selectCategory('${cat.id}')"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 ${
+              active
+                ? "bg-dhaba-gold text-dhaba-dark shadow-md"
+                : "bg-dhaba-dark/80 text-dhaba-cream/80 border border-dhaba-gold/20 hover:border-dhaba-gold/50"
+            }"
+          >
+            <i class="fa-solid ${cat.icon} ${active ? "text-dhaba-dark" : "text-dhaba-gold"}"></i>
+            <span>${cat.title}</span>
+          </button>
+        `;
+      }).join("");
+
+      container.innerHTML = allTab + categoryPills;
     }
 
     function selectCategory(catId) {
@@ -842,7 +908,7 @@
     }
 
     /**
-     * Render Menu Categories & Dish Cards
+     * Render Filtered Menu Categories & Dish Cards
      */
     function renderMenu() {
       const container = document.getElementById("menuSectionsContainer");
@@ -851,106 +917,106 @@
       if (!container) return;
 
       let totalVisible = 0;
-      const htmlParts = [];
+      const sectionsHTML = MENU_CATEGORIES.filter(
+        (cat) => selectedCategory === "all" || cat.id === selectedCategory
+      )
+        .map((cat) => {
+          const matchingItems = cat.items.filter((item) => {
+            if (!searchQuery) return true;
+            return (
+              item.name.toLowerCase().includes(searchQuery) ||
+              item.hindi.toLowerCase().includes(searchQuery) ||
+              cat.title.toLowerCase().includes(searchQuery)
+            );
+          });
 
-      MENU_CATEGORIES.forEach((category) => {
-        if (selectedCategory !== "all" && selectedCategory !== category.id) return;
+          if (matchingItems.length === 0) return "";
+          totalVisible += matchingItems.length;
 
-        const filteredItems = category.items.filter((item) => {
-          if (!searchQuery) return true;
-          return (
-            item.name.toLowerCase().includes(searchQuery) ||
-            item.hindi.toLowerCase().includes(searchQuery) ||
-            category.title.toLowerCase().includes(searchQuery)
-          );
-        });
+          const cardsHTML = matchingItems
+            .map((item) => {
+              const primaryName = languageMode === "both" ? item.name : item.hindi;
+              const secondaryName = languageMode === "both" ? item.hindi : item.name;
+              const hasHalf = item.half !== null && item.half !== undefined;
 
-        if (filteredItems.length === 0) return;
-        totalVisible += filteredItems.length;
-
-        const cardsHtml = filteredItems
-          .map((item) => {
-            const primaryName = languageMode === "both" ? item.name : item.hindi;
-            const secondaryName = languageMode === "both" ? item.hindi : item.name;
-            const hasHalf = item.half !== null && item.half !== undefined;
-
-            return `
-              <div class="dhaba-card rounded-2xl p-4 sm:p-5 transition duration-200 flex flex-col justify-between gap-4">
-                <div class="flex items-start justify-between gap-3">
+              return `
+                <div class="dhaba-card rounded-2xl p-4 flex flex-col justify-between gap-3 transition duration-200">
                   <div>
-                    <h4 class="font-bold text-base sm:text-lg text-dhaba-cream leading-snug">
-                      ${primaryName}
-                    </h4>
+                    <div class="flex items-start justify-between gap-2">
+                      <h4 class="font-bold text-sm sm:text-base text-dhaba-cream leading-snug">
+                        ${primaryName}
+                      </h4>
+                      <span class="shrink-0 w-4 h-4 rounded-sm border border-red-500 flex items-center justify-center mt-0.5" title="Non-Veg / Dhaba Special">
+                        <span class="w-2 h-2 rounded-full bg-red-500"></span>
+                      </span>
+                    </div>
                     <p class="font-hindi text-xs sm:text-sm text-dhaba-gold/90 mt-0.5">
                       ${secondaryName}
                     </p>
                   </div>
-                  <div class="text-right shrink-0">
-                    <span class="text-[10px] uppercase tracking-wider text-dhaba-muted block">
-                      ${hasHalf ? "Half / Full" : "Full Plate"}
-                    </span>
-                    <span class="font-extrabold text-sm sm:text-base text-dhaba-gold">
-                      ${hasHalf ? `₹${item.half} / ₹${item.full}` : `₹${item.full}`}
-                    </span>
+
+                  <div class="pt-2.5 border-t border-dhaba-gold/15 flex items-center justify-between gap-2">
+                    ${
+                      hasHalf
+                        ? `
+                      <button
+                        onclick="addToCart('${item.id}', 'Half')"
+                        class="flex-1 py-2 px-2.5 rounded-xl bg-dhaba-dark hover:bg-dhaba-gold hover:text-dhaba-dark border border-dhaba-gold/35 text-dhaba-cream transition text-xs font-semibold flex items-center justify-between group"
+                      >
+                        <span class="text-dhaba-muted group-hover:text-dhaba-dark">Half</span>
+                        <span class="font-bold text-dhaba-gold group-hover:text-dhaba-dark">₹${item.half} +</span>
+                      </button>
+                      <button
+                        onclick="addToCart('${item.id}', 'Full')"
+                        class="flex-1 py-2 px-2.5 rounded-xl bg-dhaba-gold/15 hover:bg-dhaba-gold hover:text-dhaba-dark border border-dhaba-gold/50 text-dhaba-gold transition text-xs font-semibold flex items-center justify-between"
+                      >
+                        <span>Full</span>
+                        <span class="font-bold">₹${item.full} +</span>
+                      </button>
+                    `
+                        : `
+                      <button
+                        onclick="addToCart('${item.id}', 'Full')"
+                        class="w-full py-2 px-3 rounded-xl bg-dhaba-gold/15 hover:bg-dhaba-gold hover:text-dhaba-dark border border-dhaba-gold/50 text-dhaba-gold transition text-xs font-semibold flex items-center justify-between"
+                      >
+                        <span>Full Plate</span>
+                        <span class="font-bold">₹${item.full} + Add</span>
+                      </button>
+                    `
+                    }
                   </div>
                 </div>
+              `;
+            })
+            .join("");
 
-                <!-- Add Half / Full Buttons -->
-                <div class="grid ${hasHalf ? "grid-cols-2" : "grid-cols-1"} gap-2.5 pt-2 border-t border-dhaba-gold/15">
-                  ${
-                    hasHalf
-                      ? `
-                    <button
-                      onclick="addToCart('${item.id}', 'Half')"
-                      class="py-2.5 px-3 rounded-xl bg-dhaba-dark/90 hover:bg-dhaba-gold text-dhaba-cream hover:text-dhaba-dark border border-dhaba-gold/35 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 active:scale-95"
-                    >
-                      <i class="fa-solid fa-plus text-[10px]"></i>
-                      <span>Half ₹${item.half}</span>
-                    </button>
-                  `
-                      : ""
-                  }
-                  <button
-                    onclick="addToCart('${item.id}', 'Full')"
-                    class="py-2.5 px-3 rounded-xl bg-dhaba-gold/15 hover:bg-dhaba-gold text-dhaba-gold hover:text-dhaba-dark border border-dhaba-gold/45 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 active:scale-95"
-                  >
-                    <i class="fa-solid fa-plus text-[10px]"></i>
-                    <span>Full ₹${item.full}</span>
-                  </button>
+          return `
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b-2 border-dhaba-gold/35">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-dhaba-gold text-dhaba-dark flex items-center justify-center text-lg shadow">
+                    <i class="fa-solid ${cat.icon}"></i>
+                  </div>
+                  <div>
+                    <h3 class="font-display font-black text-xl sm:text-2xl text-dhaba-gold tracking-wide">
+                      ${cat.title} <span class="font-hindi text-base sm:text-lg text-dhaba-cream/85 font-semibold">(${cat.hindiTitle})</span>
+                    </h3>
+                  </div>
                 </div>
-              </div>
-            `;
-          })
-          .join("");
-
-        htmlParts.push(`
-          <div class="space-y-4">
-            <!-- Category Header Ribbon matching physical menu -->
-            <div class="gold-brush-banner rounded-2xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-3">
-                <span class="w-9 h-9 rounded-xl bg-dhaba-dark text-dhaba-gold flex items-center justify-center text-base">
-                  <i class="fa-solid ${category.icon}"></i>
+                <span class="px-3 py-1 rounded-full bg-dhaba-wood border border-dhaba-gold/30 text-dhaba-gold text-xs font-semibold">
+                  ${cat.badge} • ${matchingItems.length} items
                 </span>
-                <div>
-                  <h3 class="font-display font-black text-lg sm:text-2xl tracking-wide leading-none">
-                    ${category.title} <span class="font-hindi font-bold text-base sm:text-xl">(${category.hindiTitle})</span>
-                  </h3>
-                </div>
               </div>
-              <span class="px-3 py-1 rounded-full bg-dhaba-dark/90 text-dhaba-gold text-xs font-bold uppercase tracking-wider">
-                ${category.badge} • ${filteredItems.length} Items
-              </span>
-            </div>
 
-            <!-- Dish Grid -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              ${cardsHtml}
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
+                ${cardsHTML}
+              </div>
             </div>
-          </div>
-        `);
-      });
+          `;
+        })
+        .join("");
 
-      container.innerHTML = htmlParts.join("");
+      container.innerHTML = sectionsHTML;
       if (countEl) countEl.textContent = totalVisible;
       if (emptyState) {
         emptyState.classList.toggle("hidden", totalVisible > 0);
@@ -958,9 +1024,9 @@
     }
 
     /**
-     * Find Dish Helper
+     * Cart / Order List Management
      */
-    function findDishById(itemId) {
+    function findItemById(itemId) {
       for (const cat of MENU_CATEGORIES) {
         const found = cat.items.find((i) => i.id === itemId);
         if (found) return found;
@@ -968,14 +1034,11 @@
       return null;
     }
 
-    /**
-     * Add Item to Order List
-     */
     function addToCart(itemId, portion) {
-      const dish = findDishById(itemId);
-      if (!dish) return;
+      const item = findItemById(itemId);
+      if (!item) return;
 
-      const price = portion === "Half" ? dish.half : dish.full;
+      const price = portion === "Half" ? item.half : item.full;
       if (price === null || price === undefined) return;
 
       const key = `${itemId}-${portion}`;
@@ -986,9 +1049,9 @@
       } else {
         cart.push({
           key,
-          id: dish.id,
-          name: dish.name,
-          hindi: dish.hindi,
+          id: item.id,
+          name: item.name,
+          hindi: item.hindi,
           portion,
           price,
           qty: 1
@@ -996,13 +1059,10 @@
       }
 
       updateCartUI();
-      showToast(`Added ${dish.name} (${portion}) — ₹${price}`);
+      showToast(`Added ${item.name} (${portion}) to order`);
     }
 
-    /**
-     * Update Quantity or Remove Item
-     */
-    function changeCartQty(key, delta) {
+    function updateItemQty(key, delta) {
       const idx = cart.findIndex((c) => c.key === key);
       if (idx === -1) return;
 
@@ -1019,9 +1079,6 @@
       showToast("Order list cleared");
     }
 
-    /**
-     * Refresh Cart Drawer, Nav Badge & Mobile Bottom Bar
-     */
     function updateCartUI() {
       const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
       const totalAmount = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
@@ -1030,13 +1087,13 @@
       const mobileBar = document.getElementById("mobileBottomCartBar");
       const mobileCount = document.getElementById("mobileBarCount");
       const mobileTotal = document.getElementById("mobileBarTotal");
-      const totalAmountEl = document.getElementById("cartTotalAmount");
+      const drawerTotal = document.getElementById("cartTotalAmount");
       const listEl = document.getElementById("cartItemsList");
 
       if (navCount) navCount.textContent = totalQty;
-      if (mobileCount) mobileCount.textContent = totalQty;
+      if (mobileCount) mobileCount.textContent = `${totalQty} Item${totalQty === 1 ? "" : "s"}`;
       if (mobileTotal) mobileTotal.textContent = `₹${totalAmount}`;
-      if (totalAmountEl) totalAmountEl.textContent = `₹${totalAmount}`;
+      if (drawerTotal) drawerTotal.textContent = `₹${totalAmount}`;
 
       if (mobileBar) {
         if (totalQty > 0) {
@@ -1051,12 +1108,12 @@
       if (cart.length === 0) {
         listEl.innerHTML = `
           <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
-            <div class="w-16 h-16 rounded-full bg-dhaba-wood border border-dhaba-gold/25 text-dhaba-gold flex items-center justify-center text-2xl mb-4">
-              <i class="fa-solid fa-bag-shopping"></i>
+            <div class="w-16 h-16 rounded-full bg-dhaba-wood border border-dhaba-gold/25 text-dhaba-gold flex items-center justify-center text-2xl mb-3">
+              <i class="fa-solid fa-utensils"></i>
             </div>
-            <h4 class="font-display font-bold text-lg text-dhaba-cream">Your order list is empty</h4>
+            <p class="font-display font-bold text-dhaba-cream text-base">Your order list is empty</p>
             <p class="text-xs text-dhaba-muted mt-1 max-w-xs">
-              Tap <strong>Half</strong> or <strong>Full</strong> on any dish from the menu to add it here and send on WhatsApp.
+              Tap <strong>Half</strong> or <strong>Full</strong> on any dish from the menu to build your WhatsApp order request.
             </p>
           </div>
         `;
@@ -1066,29 +1123,29 @@
       listEl.innerHTML = cart
         .map(
           (item) => `
-          <div class="p-3.5 rounded-2xl bg-dhaba-wood/90 border border-dhaba-gold/25 flex items-center justify-between gap-3">
+          <div class="p-3.5 rounded-2xl bg-dhaba-dark/90 border border-dhaba-gold/25 flex items-center justify-between gap-3">
             <div class="min-w-0">
-              <h5 class="font-bold text-sm text-dhaba-cream truncate">${item.name}</h5>
-              <p class="text-xs text-dhaba-gold font-medium">
-                ${item.portion} • ₹${item.price} each
-              </p>
+              <div class="flex items-center gap-2">
+                <h4 class="font-bold text-xs sm:text-sm text-dhaba-cream truncate">${item.name}</h4>
+                <span class="px-2 py-0.5 rounded-md bg-dhaba-gold/20 text-dhaba-gold text-[10px] font-bold uppercase shrink-0">
+                  ${item.portion}
+                </span>
+              </div>
+              <p class="text-[11px] text-dhaba-muted mt-0.5">₹${item.price} × ${item.qty} = <strong class="text-dhaba-gold">₹${item.price * item.qty}</strong></p>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
+
+            <div class="flex items-center gap-1.5 shrink-0">
               <button
-                onclick="changeCartQty('${item.key}', -1)"
-                class="w-7 h-7 rounded-lg bg-dhaba-dark border border-dhaba-gold/30 text-dhaba-cream hover:border-dhaba-gold flex items-center justify-center text-xs"
+                onclick="updateItemQty('${item.key}', -1)"
+                class="w-7 h-7 rounded-lg bg-dhaba-wood border border-dhaba-gold/30 text-dhaba-cream hover:border-dhaba-gold text-xs font-bold"
                 aria-label="Decrease quantity"
-              >
-                <i class="fa-solid fa-minus"></i>
-              </button>
-              <span class="w-6 text-center text-sm font-bold text-dhaba-cream">${item.qty}</span>
+              >-</button>
+              <span class="w-6 text-center text-xs font-bold text-dhaba-cream">${item.qty}</span>
               <button
-                onclick="changeCartQty('${item.key}', 1)"
-                class="w-7 h-7 rounded-lg bg-dhaba-gold text-dhaba-dark font-bold flex items-center justify-center text-xs"
+                onclick="updateItemQty('${item.key}', 1)"
+                class="w-7 h-7 rounded-lg bg-dhaba-gold text-dhaba-dark text-xs font-bold hover:bg-amber-400"
                 aria-label="Increase quantity"
-              >
-                <i class="fa-solid fa-plus"></i>
-              </button>
+              >+</button>
             </div>
           </div>
         `
@@ -1096,9 +1153,6 @@
         .join("");
     }
 
-    /**
-     * Open / Close Slide-Over Cart Drawer
-     */
     function toggleCartDrawer(open) {
       const backdrop = document.getElementById("cartDrawerBackdrop");
       const drawer = document.getElementById("cartDrawer");
@@ -1117,20 +1171,22 @@
       }
     }
 
-    /**
-     * Direct WhatsApp Inquiry (General Order)
-     */
     function openDirectWhatsApp() {
-      const message = encodeURIComponent(
-        `Namaste ${RESTAURANT_CONFIG.name}! 🙏\nI would like to place a food order / enquire about today's specials.`
+      const msg = encodeURIComponent(
+        `ॐ Namaste ${RESTAURANT_CONFIG.name}! I visited your website and would like to enquire / place an order.`
       );
-      window.open(`https://wa.me/${RESTAURANT_CONFIG.whatsappNumber}?text=${message}`, "_blank");
+      window.open(`https://wa.me/${RESTAURANT_CONFIG.whatsappNumber}?text=${msg}`, "_blank");
     }
 
     /**
-     * Format & Send Selected Items on WhatsApp (+91 87668 59445)
+     * Format & Send Order Approval Request on WhatsApp (+91 87668 59445)
      */
     function sendOrderViaWhatsApp() {
+      if (!RESTAURANT_CONFIG.isKitchenOpen) {
+        showToast(RESTAURANT_CONFIG.closedReason);
+        return;
+      }
+
       if (cart.length === 0) {
         showToast("Please add at least one dish first!");
         return;
@@ -1139,6 +1195,7 @@
       const noteInput = document.getElementById("orderNoteInput");
       const note = noteInput ? noteInput.value.trim() : "";
       const totalAmount = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const requestId = "OD-" + Math.floor(1000 + Math.random() * 9000);
 
       const itemLines = cart
         .map(
@@ -1147,7 +1204,9 @@
         )
         .join("\n");
 
-      let fullMessage = `ॐ *${RESTAURANT_CONFIG.name} - NEW ORDER* ॐ\n`;
+      let fullMessage = `ॐ *${RESTAURANT_CONFIG.name} - ORDER REQUEST* ॐ\n`;
+      fullMessage += `🆔 *Request ID:* ${requestId}\n`;
+      fullMessage += `⏳ *Status:* AWAITING MANAGER APPROVAL\n`;
       fullMessage += `----------------------------------\n`;
       fullMessage += `${itemLines}\n`;
       fullMessage += `----------------------------------\n`;
@@ -1155,28 +1214,18 @@
       if (note) {
         fullMessage += `*Customer / Note:* ${note}\n`;
       }
-      fullMessage += `\nPlease confirm preparation time. Thank you!`;
+      fullMessage += `\n_Please reply to confirm if this order can be prepared._`;
 
       const encoded = encodeURIComponent(fullMessage);
       window.open(`https://wa.me/${RESTAURANT_CONFIG.whatsappNumber}?text=${encoded}`, "_blank");
+
+      // Show "Pending Dhaba Approval" popup to customer
+      toggleCartDrawer(false);
+      const refEl = document.getElementById("approvalModalRef");
+      const modal = document.getElementById("approvalModal");
+      if (refEl) refEl.textContent = `Request ID: ${requestId}`;
+      if (modal) modal.classList.remove("hidden");
     }
 
-    /**
-     * Non-Blocking Toast Notification
-     */
-    function showToast(msg) {
-      const toast = document.getElementById("toastMessage");
-      const textEl = document.getElementById("toastText");
-      if (!toast || !textEl) return;
-
-      textEl.textContent = msg;
-      toast.classList.remove("translate-x-full", "opacity-0");
-
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add("translate-x-full", "opacity-0");
-      }, 2400);
-    }
-  </script>
-</body>
-</html>
+    function closeApprovalModal() {
+// ... existing code ... -->
